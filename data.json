@@ -1,0 +1,191 @@
+{
+ "updated": "2026-12-14 14:22",
+ "stages": [
+  "Ide",
+  "Naskah",
+  "Voice",
+  "Draft",
+  "Siap posting",
+  "Terposting"
+ ],
+ "stories": [
+  {
+   "slug": "antubanyu",
+   "judul": "Tangga Belakang Saat Magrib",
+   "jenis": "fiksi (cerita rakyat Antu Banyu, Sungai Musi)",
+   "durasi": "~30 detik (v2: latar dipangkas, lihat SCRIPT.v1.md untuk versi tayang 5 Des) (vertikal 9:16, YouTube Shorts)",
+   "kandidat": [],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "begu",
+   "judul": "Makin Dilihat, Makin Tinggi",
+   "jenis": "fiksi (cerita rakyat Begu Ganjang, Batak, Sumatera Utara)",
+   "durasi": "~40 detik (vertikal 9:16, YouTube Shorts), ±100 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Jangan Terus Menatap Pucuk Pohon Enau Saat Senja",
+    "Begu Ganjang: Makin Dilihat, Makin Tinggi"
+   ],
+   "stage": "Siap posting",
+   "video": "Begu Ganjang - upload.mp4",
+   "draft": "",
+   "thumb": "thumbnail.jpg",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "bunian",
+   "judul": "Pulang dari Hutan Bunian",
+   "jenis": "fiksi (cerita rakyat Orang Bunian, Sumatra)",
+   "durasi": "~60 detik (vertikal 9:16, YouTube Shorts)",
+   "kandidat": [],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "kunti",
+   "judul": "Tangisan di Pohon Pisang",
+   "jenis": "fiksi (cerita rakyat Kuntilanak, Kalimantan Barat)",
+   "durasi": "~65 detik (vertikal 9:16, YouTube Shorts)",
+   "kandidat": [],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "kuyang",
+   "judul": "Tali Ijuk di Ayunan Adik",
+   "jenis": "fiksi (cerita rakyat Kuyang, Banjar, Kalimantan Selatan)",
+   "durasi": "~40 detik (vertikal 9:16, YouTube Shorts), ±88 kata",
+   "kandidat": [
+    "Jangan Lepas Tali Ijuk Ayunan Bayi",
+    "Kuyang dan Suara Tetangga di Jendela"
+   ],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "lampor",
+   "judul": "Jangan Naik ke Dipan",
+   "jenis": "fiksi (cerita rakyat Lampor, Jawa)",
+   "durasi": "~60 detik (vertikal 9:16, YouTube Shorts)",
+   "kandidat": [],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "leak",
+   "judul": "Cahaya di Bawah Tikar Ibu",
+   "jenis": "fiksi (cerita rakyat Leak, Bali)",
+   "durasi": "~40 detik (vertikal 9:16, YouTube Shorts), ±95 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Jangan Buka Jendela Kalau Ada Bola Api di Dekat Rumah",
+    "Leak: Jangan Buka Jendela Kamar Ibu Hamil"
+   ],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "palasik",
+   "judul": "Ibu Ramah Tanpa Lekuk",
+   "jenis": "fiksi (cerita rakyat Palasik, Minangkabau, Sumatera Barat)",
+   "durasi": "~40 detik (vertikal 9:16, YouTube Shorts), ±90 kata",
+   "kandidat": [
+    "Jangan Biarkan Orang Tanpa Lekuk Ini Menggendong Bayimu",
+    "Palasik: Ibu Ramah yang Ingin Menggendong Adik"
+   ],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "parakang",
+   "judul": "Bambu di Bawah Kamar Adik",
+   "jenis": "fiksi (cerita rakyat Parakang, Bugis-Makassar, Sulawesi Selatan)",
+   "durasi": "~38 detik (vertikal 9:16, YouTube Shorts), ±95 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Parakang: Jangan Biarkan Obor di Kolong Rumah Padam",
+    "Parakang Bisa Menyamar Jadi Tumbuhan"
+   ],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "pontianak",
+   "judul": "Tawa Pelan di Atas Kelambu",
+   "jenis": "fiksi (cerita rakyat Pontianak / kuntilanak, Melayu, Kalimantan Barat)",
+   "durasi": "~37 detik (vertikal 9:16, YouTube Shorts), ±95 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Pontianak: Jangan Cari Asal Wangi Kamboja di Kamar Bayi",
+    "Kalau Tawanya Pelan, Pontianak Sudah Dekat"
+   ],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "suanggi",
+   "judul": "Cicak di Kamar Adik",
+   "jenis": "fiksi (cerita rakyat Suanggi, Maluku)",
+   "durasi": "~38 detik (vertikal 9:16, YouTube Shorts), ±95 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Suanggi: Jangan Tiup Pelita Kalau Ada Cicak Bermata Menyala",
+    "Jangan Tiup Pelita di Kamar Bayi: Suanggi dari Maluku"
+   ],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "wewe",
+   "judul": "Anak yang Tidak Dicari",
+   "jenis": "fiksi (cerita rakyat Wewe Gombel, Semarang, Jawa Tengah)",
+   "durasi": "~65 detik (vertikal 9:16, YouTube Shorts)",
+   "kandidat": [],
+   "stage": "Draft",
+   "video": "",
+   "draft": "draft.mp4",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  }
+ ],
+ "ideas": []
+}
