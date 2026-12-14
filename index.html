@@ -56,18 +56,31 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=b.dataset.t)});
 const myIdeas=()=>JSON.parse(LS.getItem('ideas')||'[]');
 const pipe=st=>'<span class="pipe" aria-label="'+st+'">'+D.stages.slice(1).map((s,i)=>'<i class="'+(i<D.stages.indexOf(st)?'on':'')+'"></i>').join('')+'</span>';
+// match-start: a channel video counts as a story's post when its title carries the slug or most words of a planned title
+const STOP=new Set('dan di ke dari yang ini itu kalau ada jangan dia untuk dengan pada saat'.split(' '));
+const words=t=>String(t).toLowerCase().replace(/#\S+/g,' ').replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>2&&!STOP.has(w));
+const cover=(a,b)=>{const A=words(a),B=new Set(words(b));return A.length?A.filter(w=>B.has(w)).length/A.length:0};
+function matchStories(stories,vids){const live={};
+ for(const v of vids){let best=null,bs=0;const flat=v.title.toLowerCase().replace(/#\S+/g,'').replace(/[^a-z]/g,'');
+  for(const s of stories){let sc=s.slug.length>3&&flat.includes(s.slug)?1:0;
+   for(const t of [s.judul,...s.kandidat])sc=Math.max(sc,cover(t,v.title),cover(v.title,t));
+   if(sc>bs){bs=sc;best=s}}
+  if(best&&bs>=0.7&&!live[best.slug])live[best.slug]=v}
+ return live}
+// match-end
+const stageOf=s=>D.live?.[s.slug]?'Terposting':s.stage;
 async function load(){D=await (await fetch('data.json',{cache:'no-store'})).json();$('#upd').textContent='Data produksi per '+D.updated;render()}
 function render(){const S=D.stories,mine=myIdeas();
  $('#ideas').innerHTML=D.ideas.map(x=>'<li>'+esc(x.text)+' <span class="mut">'+x.at+' · laptop</span></li>').join('')+mine.map((x,i)=>'<li>'+esc(x.text)+' <span class="mut">'+x.at+'</span> <button class="x" data-r="'+i+'" aria-label="hapus ide">✕</button></li>').join('')||'<li class="mut">Belum ada.</li>';
  $('#ideas').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const m=myIdeas();m.splice(+b.dataset.r,1);LS.setItem('ideas',JSON.stringify(m));render()});
  $('#planT').innerHTML='<tr><th>Cerita</th><th>Judul kerja</th><th>Kandidat judul unggah</th><th>Durasi</th></tr>'+S.map(s=>'<tr><td>'+esc(s.slug)+'</td><td>'+esc(s.judul)+'</td><td>'+(s.kandidat.map(esc).join('<br>')||'<span class=mut>-</span>')+'</td><td class="mut">'+esc(s.durasi.split(' (')[0])+'</td></tr>').join('');
- const c={};S.forEach(s=>c[s.stage]=(c[s.stage]||0)+1);
+ const c={};S.forEach(s=>c[stageOf(s)]=(c[stageOf(s)]||0)+1);
  $('#prodK').innerHTML=D.stages.slice(1).map(k=>'<div class="kpi"><b>'+(c[k]||0)+'</b><span>'+k+'</span></div>').join('');
- $('#prodT').innerHTML='<tr><th>Cerita</th><th>Tahap</th><th>Progres</th><th>File</th></tr>'+S.map(s=>'<tr><td>'+esc(s.slug)+'</td><td><span class="pill s-'+s.stage.split(' ')[0]+'">'+s.stage+'</span></td><td>'+pipe(s.stage)+'</td><td class="mut">'+esc(s.video||s.draft)+'</td></tr>').join('');
- $('#ps').innerHTML=S.map(s=>'<option value="'+esc(s.slug)+'">'+esc(s.slug)+' · '+s.stage+'</option>').join('');
- const r=S.find(s=>s.video);if(r){$('#ps').value=r.slug}fillTitle()}
+ $('#prodT').innerHTML='<tr><th>Cerita</th><th>Tahap</th><th>Progres</th><th>File</th></tr>'+S.map(s=>'<tr><td>'+esc(s.slug)+'</td><td><span class="pill s-'+stageOf(s).split(' ')[0]+'">'+stageOf(s)+'</span></td><td>'+pipe(stageOf(s))+'</td><td class="mut">'+(D.live?.[s.slug]?'<a href="https://youtu.be/'+D.live[s.slug].id+'" target="_blank" rel="noopener">'+esc(D.live[s.slug].title)+'</a>':esc(s.video||s.draft))+'</td></tr>').join('');
+ const cur=$('#ps').value;$('#ps').innerHTML=S.map(s=>'<option value="'+esc(s.slug)+'">'+esc(s.slug)+' · '+stageOf(s)+'</option>').join('');
+ const r=cur||S.find(s=>s.video&&!D.live?.[s.slug])?.slug;if(r)$('#ps').value=r;if(!$('#pt').value)fillTitle()}
 function fillTitle(){const s=D.stories.find(x=>x.slug==$('#ps').value);if(s)$('#pt').value=s.kandidat[0]||s.judul}
-$('#ps').onchange=fillTitle;
+$('#ps').onchange=()=>{$('#pt').value='';fillTitle()};
 $('#ideaF').onsubmit=e=>{e.preventDefault();const t=$('#idea').value.trim();if(!t)return;const m=myIdeas();m.push({text:t.slice(0,300),at:new Date().toISOString().slice(0,10)});LS.setItem('ideas',JSON.stringify(m));$('#idea').value='';render()};
 // --- Google sign-in (token stays in memory, never stored) ---
 $('#cid').value=LS.getItem('cid')||CID_DEFAULT;
@@ -81,7 +94,14 @@ function getToken(){return new Promise((ok,no)=>{
  client.requestAccessToken()})}
 async function api(path,opt={}){const t=await getToken();const r=await fetch(path.startsWith('http')?path:API+path,{...opt,headers:{Authorization:'Bearer '+t,...(opt.headers||{})}});
  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error?.message||r.status);return r}
-async function whoami(){try{const j=await (await api('channels?part=snippet&mine=true')).json();$('#who').textContent=j.items?.[0]?.snippet?.title||'Login (tanpa channel)';$('#who').className='okc'}catch(e){}}
+async function whoami(){try{const j=await (await api('channels?part=snippet&mine=true')).json();$('#who').textContent=j.items?.[0]?.snippet?.title||'Login (tanpa channel)';$('#who').className='okc';syncLive(await channelVideos())}catch(e){}}
+function syncLive(rows){D.live=matchStories(D.stories,rows);render()}
+async function channelVideos(){
+ const ch=await (await api('channels?part=contentDetails&mine=true')).json(),pl=ch.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;if(!pl)throw new Error('Channel tidak ditemukan');
+ let ids=[],pt='';do{const j=await (await api('playlistItems?part=contentDetails&maxResults=50&playlistId='+pl+(pt?'&pageToken='+pt:''))).json();ids.push(...j.items.map(i=>i.contentDetails.videoId));pt=j.nextPageToken}while(pt&&ids.length<500);
+ let rows=[];for(let i=0;i<ids.length;i+=50){const j=await (await api('videos?part=snippet,statistics,status&id='+ids.slice(i,i+50).join(','))).json();
+  rows.push(...j.items.map(v=>({id:v.id,title:v.snippet.title,at:v.snippet.publishedAt.slice(0,10),privacy:v.status.privacyStatus,views:+(v.statistics.viewCount||0),likes:+(v.statistics.likeCount||0),comments:+(v.statistics.commentCount||0)})))}
+ return rows}
 $('#login').onclick=()=>getToken().catch(e=>alert(e.message));
 // --- Posting: resumable upload straight from the browser to YouTube ---
 $('#postF').onsubmit=async e=>{e.preventDefault();const f=$('#pf').files[0],msg=$('#pmsg'),prog=$('#prog');if(!f)return;
@@ -103,10 +123,7 @@ $('#postF').onsubmit=async e=>{e.preventDefault();const f=$('#pf').files[0],msg=
  }catch(err){msg.innerHTML='<span class=err>'+esc(err.message)+'</span>'}};
 // --- Analisa: every upload on the channel ---
 $('#refresh').onclick=async()=>{const m=$('#amsg');m.textContent='memuat...';try{
- const ch=await (await api('channels?part=contentDetails&mine=true')).json(),pl=ch.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;if(!pl)throw new Error('Channel tidak ditemukan');
- let ids=[],pt='';do{const j=await (await api('playlistItems?part=contentDetails&maxResults=50&playlistId='+pl+(pt?'&pageToken='+pt:''))).json();ids.push(...j.items.map(i=>i.contentDetails.videoId));pt=j.nextPageToken}while(pt&&ids.length<500);
- let rows=[];for(let i=0;i<ids.length;i+=50){const j=await (await api('videos?part=snippet,statistics,status&id='+ids.slice(i,i+50).join(','))).json();
-  rows.push(...j.items.map(v=>({id:v.id,title:v.snippet.title,at:v.snippet.publishedAt.slice(0,10),privacy:v.status.privacyStatus,views:+(v.statistics.viewCount||0),likes:+(v.statistics.likeCount||0),comments:+(v.statistics.commentCount||0)})))}
+ const rows=await channelVideos();syncLive(rows);
  rows.sort((a,b)=>b.views-a.views);const sum=k=>rows.reduce((a,x)=>a+x[k],0),mx=Math.max(1,...rows.map(x=>x.views));
  m.textContent='diperbarui '+new Date().toLocaleTimeString('id');
  $('#anaK').innerHTML=[['Video',rows.length],['Views',sum('views')],['Likes',sum('likes')],['Komentar',sum('comments')]].map(([k,v])=>'<div class="kpi"><b>'+v.toLocaleString('id')+'</b><span>'+k+'</span></div>').join('');
