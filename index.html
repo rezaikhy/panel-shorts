@@ -50,6 +50,7 @@ a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2p
 </main><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS=window.localStorage,API='https://www.googleapis.com/youtube/v3/',SCOPE='https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
+const CID_DEFAULT='455805855239-pc7urvlmm4vr1hi5sl55rc7us3nc0ail.apps.googleusercontent.com'; // public OAuth client id, not a secret
 let D={stories:[],ideas:[],stages:[]},token=null,tokenExp=0,client=null;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x==b));
  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=b.dataset.t)});
@@ -69,11 +70,11 @@ function fillTitle(){const s=D.stories.find(x=>x.slug==$('#ps').value);if(s)$('#
 $('#ps').onchange=fillTitle;
 $('#ideaF').onsubmit=e=>{e.preventDefault();const t=$('#idea').value.trim();if(!t)return;const m=myIdeas();m.push({text:t.slice(0,300),at:new Date().toISOString().slice(0,10)});LS.setItem('ideas',JSON.stringify(m));$('#idea').value='';render()};
 // --- Google sign-in (token stays in memory, never stored) ---
-$('#cid').value=LS.getItem('cid')||'';
+$('#cid').value=LS.getItem('cid')||CID_DEFAULT;
 $('#setF').onsubmit=e=>{e.preventDefault();LS.setItem('cid',$('#cid').value.trim());client=null;$('#smsg').textContent='Tersimpan.'};
 function getToken(){return new Promise((ok,no)=>{
  if(token&&Date.now()<tokenExp)return ok(token);
- const cid=LS.getItem('cid');if(!cid)return no(new Error('Isi Client ID di tab Setelan dulu.'));
+ const cid=LS.getItem('cid')||CID_DEFAULT;if(!cid)return no(new Error('Isi Client ID di tab Setelan dulu.'));
  if(!window.google?.accounts?.oauth2)return no(new Error('Script login Google belum termuat, coba lagi.'));
  client=google.accounts.oauth2.initTokenClient({client_id:cid,scope:SCOPE,callback:r=>{
   if(r.error)return no(new Error(r.error));token=r.access_token;tokenExp=Date.now()+(r.expires_in-60)*1000;whoami();ok(token)}});
