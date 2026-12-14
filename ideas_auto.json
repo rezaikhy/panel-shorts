@@ -1,5 +1,62 @@
-{"updated": "2026-12-14 15:59", "ideas": [
-{"id": "20261214-1", "judul": "Sandekala: Jangan Main di Luar Saat Magrib", "hantu": "Sandekala", "daerah": "Sunda, Jawa Barat", "larangan": "Anak tidak boleh masih bermain di luar rumah saat azan magrib (waktu sareupna)", "hook": "Nenek sudah memanggil tiga kali, tapi Ujang masih main petak umpet di kebun. Saat langit merah, suara yang memanggil namanya dari balik rumpun bambu bukan lagi suara nenek.", "durasi": "~40 detik"},
-{"id": "20261214-2", "judul": "Burong: Jangan Biarkan Bayi Menangis Sendirian Malam Hari", "hantu": "Burong", "daerah": "Aceh", "larangan": "Bayi tidak boleh ditinggal sendirian di buaian saat malam; gunting dan daun jeruju harus diletakkan di dekatnya", "hook": "Ibu hanya sebentar ke sumur dan lupa menaruh gunting di bawah bantal adik. Dari jendela, ada perempuan berambut panjang yang ikut mengayun buaian.", "durasi": "~40 detik"},
-{"id": "20261214-3", "judul": "Selaq: Jangan Terima Makanan dari Tamu Malam", "hantu": "Selaq", "daerah": "Sasak, Lombok, NTB", "larangan": "Jangan menerima atau memakan pemberian dari orang tak dikenal yang datang setelah gelap", "hook": "Kakek berpesan: tamu yang datang malam membawa jajan jangan dibukakan pintu. Tapi kue tadi sudah dimakan adik, dan sekarang ada cahaya kecil melayang di atas atap.", "durasi": "~40 detik"}
-]}
+{
+ "updated": "2026-12-15 07:08",
+ "ideas": [
+  {
+   "id": "20261215-horor-1",
+   "plan": "horor",
+   "judul": "Ebu Gogo: Jangan Tinggalkan Makanan di Luar Rumah Malam Hari",
+   "hantu": "Ebu Gogo",
+   "daerah": "Nage, Flores, NTT",
+   "larangan": "Sisa makanan tidak boleh ditinggal di luar rumah setelah gelap, karena Ebu Gogo datang dari hutan mencarinya",
+   "hook": "Mama sudah bilang, piring sisa pesta harus masuk sebelum gelap. Tapi Yosef lupa, dan tengah malam terdengar suara bergumam meniru tawanya dari balik pagar.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261215-horor-2",
+   "plan": "horor",
+   "judul": "Geunteut: Jangan Bersiul di Kebun Saat Malam",
+   "hantu": "Geunteut",
+   "daerah": "Aceh, Aceh",
+   "larangan": "Anak tidak boleh bersiul di kebun atau halaman pada malam hari, karena siulan memanggil Geunteut",
+   "hook": "Nek sudah melarang, tapi Cut Nyak tetap bersiul sambil menunggu ayah pulang dari kebun. Siulannya dibalas, dari tempat yang jauh lebih tinggi dari pohon kelapa.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261215-horor-3",
+   "plan": "horor",
+   "judul": "Genderuwo: Jangan Lupa Permisi di Bawah Pohon Asam Tua",
+   "hantu": "Genderuwo",
+   "daerah": "Jawa, Jawa Timur",
+   "larangan": "Kalau lewat atau berteduh di bawah pohon besar tua, harus mengucap permisi dan tidak boleh berbuat sembarangan",
+   "hook": "Mbah selalu bilang permisi tiap lewat pohon asam di ujung desa. Malam itu Bagus lewat sendirian dan lupa, lalu ada yang ikut berjalan di belakangnya, menirukan langkah Mbah.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261214-1",
+   "judul": "Sandekala: Jangan Main di Luar Saat Magrib",
+   "hantu": "Sandekala",
+   "daerah": "Sunda, Jawa Barat",
+   "larangan": "Anak tidak boleh masih bermain di luar rumah saat azan magrib (waktu sareupna)",
+   "hook": "Nenek sudah memanggil tiga kali, tapi Ujang masih main petak umpet di kebun. Saat langit merah, suara yang memanggil namanya dari balik rumpun bambu bukan lagi suara nenek.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261214-2",
+   "judul": "Burong: Jangan Biarkan Bayi Menangis Sendirian Malam Hari",
+   "hantu": "Burong",
+   "daerah": "Aceh",
+   "larangan": "Bayi tidak boleh ditinggal sendirian di buaian saat malam; gunting dan daun jeruju harus diletakkan di dekatnya",
+   "hook": "Ibu hanya sebentar ke sumur dan lupa menaruh gunting di bawah bantal adik. Dari jendela, ada perempuan berambut panjang yang ikut mengayun buaian.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261214-3",
+   "judul": "Selaq: Jangan Terima Makanan dari Tamu Malam",
+   "hantu": "Selaq",
+   "daerah": "Sasak, Lombok, NTB",
+   "larangan": "Jangan menerima atau memakan pemberian dari orang tak dikenal yang datang setelah gelap",
+   "hook": "Kakek berpesan: tamu yang datang malam membawa jajan jangan dibukakan pintu. Tapi kue tadi sudah dimakan adik, dan sekarang ada cahaya kecil melayang di atas atap.",
+   "durasi": "~40 detik"
+  }
+ ]
+}

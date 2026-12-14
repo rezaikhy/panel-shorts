@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 14:22",
+ "updated": "2026-12-15 07:08",
  "stages": [
   "Ide",
   "Naskah",
@@ -151,6 +151,22 @@
     "Kalau Tawanya Pelan, Pontianak Sudah Dekat"
    ],
    "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "sandekala",
+   "judul": "Sandekala: Jangan Main di Luar Saat Magrib",
+   "jenis": "fiksi (cerita rakyat Sandekala, Sunda, Jawa Barat)",
+   "durasi": "~40 detik (vertikal 9:16, YouTube Shorts), ±100 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Jangan Main di Luar Saat Magrib, Sandekala Sedang Lewat",
+    "Sandekala: Suara Nenek dari Rumpun Bambu"
+   ],
+   "stage": "Naskah",
    "video": "",
    "draft": "",
    "thumb": "",

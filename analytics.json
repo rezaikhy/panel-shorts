@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 16:14",
+ "updated": "2026-12-15 07:08",
  "accounts": {
   "yt-horor": {
    "source": "YouTube API",
@@ -9,8 +9,8 @@
      "date": "2026-12-14",
      "id": "cztdZ_4PxxU",
      "shares": 0,
-     "views": 0,
-     "likes": 0,
+     "views": 1263,
+     "likes": 12,
      "comments": 0
     },
     {
@@ -18,7 +18,7 @@
      "date": "2026-12-13",
      "id": "zMuTZpMz2zM",
      "shares": 0,
-     "views": 1371,
+     "views": 1380,
      "likes": 10,
      "comments": 0
     },
@@ -27,7 +27,7 @@
      "date": "2026-12-12",
      "id": "IJZv8jEzXqc",
      "shares": 0,
-     "views": 1454,
+     "views": 1473,
      "likes": 12,
      "comments": 0
     },
@@ -36,7 +36,7 @@
      "date": "2026-12-11",
      "id": "_32vH6YVBJ4",
      "shares": 0,
-     "views": 1651,
+     "views": 1659,
      "likes": 26,
      "comments": 2
     },
@@ -45,7 +45,7 @@
      "date": "2026-12-10",
      "id": "qPwZDfmeePw",
      "shares": 0,
-     "views": 3277,
+     "views": 3288,
      "likes": 35,
      "comments": 0
     },
@@ -54,7 +54,7 @@
      "date": "2026-12-09",
      "id": "58MGgl80HfQ",
      "shares": 0,
-     "views": 2305,
+     "views": 2308,
      "likes": 9,
      "comments": 0
     },
@@ -63,7 +63,7 @@
      "date": "2026-12-07",
      "id": "cLZTEIAfWHQ",
      "shares": 0,
-     "views": 12,
+     "views": 14,
      "likes": 0,
      "comments": 0
     },
@@ -72,7 +72,7 @@
      "date": "2026-12-06",
      "id": "0SB8F555DZs",
      "shares": 0,
-     "views": 3581,
+     "views": 3599,
      "likes": 13,
      "comments": 6
     },
@@ -81,7 +81,7 @@
      "date": "2026-12-05",
      "id": "EOhml5nXvHk",
      "shares": 0,
-     "views": 1434,
+     "views": 1436,
      "likes": 7,
      "comments": 2
     },
@@ -90,7 +90,7 @@
      "date": "2026-12-04",
      "id": "YDjQb9snuD4",
      "shares": 0,
-     "views": 3010,
+     "views": 3013,
      "likes": 18,
      "comments": 0
     },
@@ -99,7 +99,7 @@
      "date": "2026-12-04",
      "id": "xPgwlmq2QXU",
      "shares": 0,
-     "views": 1951,
+     "views": 1953,
      "likes": 19,
      "comments": 0
     },
@@ -108,7 +108,7 @@
      "date": "2026-12-04",
      "id": "jm-QPJymvFI",
      "shares": 0,
-     "views": 1528,
+     "views": 1529,
      "likes": 16,
      "comments": 0
     },
@@ -117,7 +117,7 @@
      "date": "2026-12-01",
      "id": "fb4cjzfDhRY",
      "shares": 0,
-     "views": 1422,
+     "views": 1424,
      "likes": 17,
      "comments": 0
     }
