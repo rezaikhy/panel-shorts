@@ -28,7 +28,7 @@ button.go:disabled{opacity:.5;cursor:wait}.err{color:var(--bad)}.okc{color:var(-
 .plat{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
 .plat svg{width:22px;height:22px;flex:none}.plat[aria-pressed=true]{border-color:var(--acc);color:var(--tx);background:#2a2516}
 .bar{height:8px;background:var(--acc);border-radius:4px;min-width:2px}
-a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a.go{display:inline-block;background:var(--acc);color:#111;padding:6px 12px;border-radius:7px;font-weight:600;text-decoration:none}a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style></head><body>
 <header><h1>Panel Shorts</h1><nav role="tablist">
 <button role="tab" data-t="plan" aria-selected="true">1 Plan</button><button role="tab" data-t="prod" aria-selected="false">2 Produksi</button>
@@ -43,11 +43,15 @@ a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2p
 <p class="mut">Produksi (voice, render) di laptop. Data tahap diperbarui Claude tiap pagi.</p></section>
 <section id="post" hidden><p class="mut">Claude menyiapkan paket posting tiap pagi: video sudah diunggah ke YouTube sebagai <b>privat</b>, judul/deskripsi/caption sudah ditulis. Cek, ubah bila perlu, pilih platform, lalu <b>Setujui</b>.</p>
 <div id="queue"></div><div class="box"><b>Sudah diputuskan</b><div id="done"></div></div></section>
-<section id="ana" hidden><button class="go" id="refresh" style="margin-top:0">Ambil statistik channel</button> <span id="amsg" class="mut" role="status"></span><div class="kpis" id="anaK" style="margin-top:14px"></div><div class="wrap"><table id="anaT"></table></div></section>
-<section id="set" hidden><form id="setF">
-<label for="ght">Token GitHub (fine-grained, hanya repo rezaikhy/panel-shorts, izin Contents: Read and write)</label><input id="ght" type="password" autocomplete="off" placeholder="github_pat_...">
-<button class="go">Simpan</button> <span id="smsg" class="mut" role="status"></span></form>
-<div class="box mut">Token hanya disimpan di browser ini dan dipakai untuk menyimpan keputusan Anda (Setujui/Edit/Tolak) ke repo, supaya Claude di laptop bisa membacanya. Buat token di github.com → Settings → Developer settings → Fine-grained tokens. Jangan pakai token ini di komputer orang lain.</div></section>
+<section id="ana" hidden><div class="acts" style="margin:0 0 14px"><label for="aacc" style="margin:0">Akun</label><select id="aacc" style="width:auto"></select>
+<button class="sec" id="refresh">Segarkan YouTube sekarang</button> <span id="amsg" class="mut" role="status"></span></div>
+<div class="kpis" id="anaK"></div><div class="wrap" style="margin-bottom:16px"><table id="anaA"></table></div><div class="wrap"><table id="anaT"></table></div>
+<p class="mut">YouTube diperbarui otomatis tiap pagi. TikTok, Instagram, dan Facebook: seminggu sekali unduh file ekspor analitik dari platformnya, lalu taruh di <code>D:\shorts\analytics\&lt;id akun&gt;\</code>. Claude membacanya pagi berikutnya.</p></section>
+<section id="set" hidden><div class="box"><b>Sambungkan panel ke Claude (sekali saja per browser)</b>
+<ol><li><a class="go" id="mkTok" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Panel+Shorts&amp;description=Simpan+keputusan+Panel+Shorts&amp;target_name=rezaikhy&amp;expires_in=366&amp;contents=write">Buat token di GitHub</a>
+ — isian sudah terisi. Di bagian <i>Repository access</i> pilih <b>Only select repositories → panel-shorts</b>, lalu klik <b>Generate token</b> dan salin.</li>
+<li><label for="ght">Tempel token di sini (tersimpan otomatis)</label><input id="ght" type="password" autocomplete="off" placeholder="github_pat_..."> <span id="smsg" class="mut" role="status"></span></li></ol>
+<p class="mut">Token hanya disimpan di browser ini, dipakai untuk menyimpan Setujui/Edit/Tolak ke repo agar terbaca Claude di laptop. <button class="x" id="delTok">Hapus token</button></p></div></section>
 </main><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS=window.localStorage,API='https://www.googleapis.com/youtube/v3/',SCOPE='https://www.googleapis.com/auth/youtube';
@@ -63,7 +67,7 @@ const ghHead=()=>({Authorization:'Bearer '+LS.getItem('ght'),Accept:'application
 async function loadDec(){let d=null;
  if(LS.getItem('ght')){try{const r=await fetch(GH+'?ref=main',{headers:ghHead(),cache:'no-store'});if(r.ok)d=JSON.parse(decodeURIComponent(escape(atob((await r.json()).content.replace(/\n/g,'')))))}catch(e){}}
  d=d||await getJSON('decisions.json',{});DEC={ideas:{},posts:{},manual:[],...d}}
-async function saveDec(msg){if(!LS.getItem('ght'))throw new Error('Isi token GitHub di tab Setelan dulu, supaya keputusan sampai ke Claude.');
+async function saveDec(msg){if(!LS.getItem('ght'))throw new Error('Panel belum tersambung ke Claude: buka tab Setelan (sekali saja).');
  const cur=await fetch(GH+'?ref=main',{headers:ghHead(),cache:'no-store'}),sha=cur.ok?(await cur.json()).sha:undefined;
  const r=await fetch(GH,{method:'PUT',headers:ghHead(),body:JSON.stringify({message:msg,branch:'main',sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(DEC,null,1))))})});
  if(!r.ok)throw new Error('GitHub: '+((await r.json().catch(()=>({}))).message||r.status))}
@@ -83,9 +87,9 @@ function matchStories(stories,vids){const live={};
 // match-end
 const stageOf=s=>D.live?.[s.slug]||DEC.posts[s.slug]?.s=='ok'?'Terposting':s.stage;
 const pipe=st=>'<span class="pipe" aria-label="'+st+'">'+D.stages.slice(1).map((s,i)=>'<i class="'+(i<D.stages.indexOf(st)?'on':'')+'"></i>').join('')+'</span>';
-async function load(){[D,A,Q,ACC]=await Promise.all([getJSON('data.json',D),getJSON('ideas_auto.json',{ideas:[]}),getJSON('posts_queue.json',{posts:[]}),getJSON('accounts.json',ACC)]);await loadDec();
- $('#upd').textContent='Data produksi per '+D.updated+(LS.getItem('ght')?'':' · token GitHub belum diisi (tab Setelan)');renderAll()}
-function renderAll(){render();renderAuto();renderQueue()}
+async function load(){[D,A,Q,ACC,AN]=await Promise.all([getJSON('data.json',D),getJSON('ideas_auto.json',{ideas:[]}),getJSON('posts_queue.json',{posts:[]}),getJSON('accounts.json',ACC),getJSON("analytics.json",AN)]);await loadDec();
+ $('#upd').innerHTML=esc('Data produksi per '+D.updated)+(LS.getItem('ght')?'':' · <a href="#" id="goSet">Sambungkan ke Claude (sekali saja)</a>');$('#goSet')&&($('#goSet').onclick=e=>{e.preventDefault();document.querySelector('nav [data-t=set]').click()});renderAll()}
+function renderAll(){render();renderAuto();renderQueue();renderAna()}
 // --- Plan ---
 function render(){const S=D.stories;
  const ok=A.ideas.filter(x=>DEC.ideas[x.id]?.s=='ok').map(x=>({text:DEC.ideas[x.id].judul+' — '+DEC.ideas[x.id].hook,at:DEC.ideas[x.id].at,src:x.hantu+', '+x.daerah}));
@@ -154,18 +158,28 @@ async function channelVideos(){
   rows.push(...j.items.map(v=>({id:v.id,title:v.snippet.title,at:v.snippet.publishedAt.slice(0,10),privacy:v.status.privacyStatus,views:+(v.statistics.viewCount||0),likes:+(v.statistics.likeCount||0),comments:+(v.statistics.commentCount||0)})))}
  return rows}
 $('#login').onclick=()=>getToken().catch(e=>warn(e));
-// --- Analisa ---
+// --- Analisa: every account, from analytics.json (built each morning) + live YouTube on demand ---
+let AN={accounts:{}};
+function renderAna(){const sel=$('#aacc').value||'all',ids=Object.keys(AN.accounts),use=sel=='all'?ids:[sel];
+ $('#aacc').innerHTML='<option value="all">Semua akun</option>'+ACC.accounts.map(a=>'<option value="'+esc(a.id)+'"'+(a.id==sel?' selected':'')+'>'+esc(a.name)+'</option>').join('');
+ const rows=use.flatMap(id=>(AN.accounts[id]?.rows||[]).map(r=>({...r,acc:id}))),sum=(L,k)=>L.reduce((a,x)=>a+(x[k]||0),0),f=n=>(n||0).toLocaleString('id');
+ const eng=L=>{const v=sum(L,'views');return v?((sum(L,'likes')+sum(L,'comments')+sum(L,'shares'))/v*100).toFixed(1)+'%':'-'};
+ $('#anaK').innerHTML=[['Video',rows.length],['Views',sum(rows,'views')],['Likes',sum(rows,'likes')],['Komentar',sum(rows,'comments')],['Dibagikan',sum(rows,'shares')]].map(([k,v])=>'<div class="kpi"><b>'+f(v)+'</b><span>'+k+'</span></div>').join('')+'<div class="kpi"><b>'+eng(rows)+'</b><span>Engagement</span></div>';
+ $('#anaA').innerHTML='<tr><th>Akun</th><th>Plan</th><th class=n>Video</th><th class=n>Views</th><th class=n>Rata-rata views</th><th class=n>Engagement</th><th>Data</th></tr>'+ACC.accounts.map(a=>{const x=AN.accounts[a.id],L=x?.rows||[];
+  return '<tr><td><span class="plat" style="cursor:default;padding:2px 6px">'+(ICON[a.platform]||'')+esc(a.name)+'</span></td><td class="mut">'+esc(planName(a.plan))+'</td><td class=n>'+L.length+'</td><td class=n>'+f(sum(L,'views'))+'</td><td class=n>'+(L.length?f(Math.round(sum(L,'views')/L.length)):'-')+'</td><td class=n>'+eng(L)+'</td><td class="mut">'+(x?(x.error?'<span class=err>'+esc(x.error)+'</span>':esc(x.source)):'belum ada file ekspor')+'</td></tr>'}).join('');
+ rows.sort((a,b)=>b.views-a.views);const mx=Math.max(1,...rows.map(x=>x.views));
+ $('#anaT').innerHTML='<tr><th>Video</th><th>Akun</th><th><span class=mut>sebaran</span></th><th class=n>Views</th><th class=n>Likes</th><th class=n>Komentar</th><th class=n>Dibagikan</th></tr>'+rows.slice(0,100).map(x=>'<tr><td>'+(x.id?'<a href="https://youtu.be/'+esc(x.id)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>':esc(x.title))+'<br><span class=mut>'+esc(x.date)+'</span></td><td class="mut">'+esc(accOf(x.acc)?.name||x.acc)+'</td><td style="width:16%"><div class="bar" style="width:'+(x.views/mx*100)+'%"></div></td><td class=n>'+f(x.views)+'</td><td class=n>'+f(x.likes)+'</td><td class=n>'+f(x.comments)+'</td><td class=n>'+f(x.shares)+'</td></tr>').join('');
+ $('#amsg').textContent=AN.updated?'data per '+AN.updated:''}
+$('#aacc').onchange=renderAna;
 $('#refresh').onclick=async()=>{const m=$('#amsg');m.textContent='memuat...';try{
- const rows=await channelVideos();syncLive(rows);
- rows.sort((a,b)=>b.views-a.views);const sum=k=>rows.reduce((a,x)=>a+x[k],0),mx=Math.max(1,...rows.map(x=>x.views));
- m.textContent='diperbarui '+new Date().toLocaleTimeString('id');
- $('#anaK').innerHTML=[['Video',rows.length],['Views',sum('views')],['Likes',sum('likes')],['Komentar',sum('comments')]].map(([k,v])=>'<div class="kpi"><b>'+v.toLocaleString('id')+'</b><span>'+k+'</span></div>').join('');
- $('#anaT').innerHTML='<tr><th>Judul</th><th><span class=mut>sebaran</span></th><th class=n>Views</th><th class=n>Likes</th><th class=n>Komentar</th><th class=n>Like/1k view</th></tr>'+rows.map(x=>'<tr><td><a href="https://youtu.be/'+x.id+'" target="_blank" rel="noopener">'+esc(x.title)+'</a><br><span class=mut>'+x.at+' · '+x.privacy+'</span></td><td style="width:20%"><div class="bar" style="width:'+(x.views/mx*100)+'%"></div></td><td class=n>'+x.views.toLocaleString('id')+'</td><td class=n>'+x.likes+'</td><td class=n>'+x.comments+'</td><td class=n>'+(x.views?(x.likes/x.views*1000).toFixed(1):'-')+'</td></tr>').join('')
+ const rows=await channelVideos();syncLive(rows);const yt=ACC.accounts.find(a=>a.auto);
+ if(yt)AN.accounts[yt.id]={source:'YouTube langsung '+new Date().toLocaleTimeString('id'),rows:rows.map(r=>({id:r.id,title:r.title,date:r.at,views:r.views,likes:r.likes,comments:r.comments,shares:0}))};renderAna()
 }catch(e){m.innerHTML='<span class=err>'+esc(e.message)+'</span>'}};
-// --- Setelan ---
+// --- Setelan: paste the token, it is checked and saved at once ---
 $('#ght').value=LS.getItem('ght')||'';
-$('#setF').onsubmit=e=>{e.preventDefault();const t=$('#ght').value.trim();t?LS.setItem('ght',t):LS.removeItem('ght');
- act(e.submitter||$('#setF button'),async()=>{if(!t){$('#smsg').textContent='Token dihapus.';return}const r=await fetch('https://api.github.com/repos/rezaikhy/panel-shorts',{headers:ghHead()});
-  const j=await r.json();$('#smsg').textContent=r.ok&&j.permissions?.push?'Token OK: bisa menyimpan ke repo.':'Token tidak punya izin tulis ke repo panel-shorts.';await load()})};
+$('#ght').oninput=async()=>{const t=$('#ght').value.trim(),m=$('#smsg');if(!/^(github_pat_|ghp_)\w{20,}$/.test(t)){m.textContent=t?'Format token belum lengkap...':'';return}
+ m.textContent='memeriksa...';const r=await fetch('https://api.github.com/repos/rezaikhy/panel-shorts',{headers:{Authorization:'Bearer '+t}}),j=await r.json().catch(()=>({}));
+ if(r.ok&&j.permissions?.push){LS.setItem('ght',t);m.innerHTML='<span class=okc>Tersambung. Keputusan Anda kini sampai ke Claude.</span>';load()}else m.innerHTML='<span class=err>Token belum bisa menulis ke panel-shorts. Cek Repository access dan izin Contents.</span>'};
+$('#delTok').onclick=()=>{LS.removeItem('ght');$('#ght').value='';$('#smsg').textContent='Token dihapus.';load()};
 load();
 </script></body></html>
