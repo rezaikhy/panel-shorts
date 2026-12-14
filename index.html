@@ -22,6 +22,7 @@ label{display:block;color:var(--mut);font-size:12px;margin:8px 0 3px}input,selec
 button.go,button.sec{margin-top:12px;border-radius:7px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
 button.go{background:var(--acc);color:#111;border:0}button.sec{background:none;color:var(--tx);border:1px solid var(--line);margin-top:0}
 button.x{background:none;border:0;color:var(--mut);cursor:pointer}.err{color:var(--bad)}.okc{color:var(--ok)}
+.card{border-top:1px solid var(--line);padding:10px 0}.card b{font-size:15px}.card .acts{display:flex;gap:8px;margin-top:6px}.card .acts button{margin:0;padding:5px 12px}
 .bar{height:8px;background:var(--acc);border-radius:4px;min-width:2px}progress{width:100%;margin-top:10px;accent-color:var(--acc)}
 a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style></head><body>
@@ -31,7 +32,8 @@ a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2p
 <div id="acct"><span id="who" class="mut">Belum login YouTube</span><button class="sec" id="login">Login Google</button></div></header>
 <main>
 <p class="mut" id="upd"></p>
-<section id="plan"><form id="ideaF"><label for="idea">Ide cerita baru (tersimpan di browser ini)</label><input id="idea" placeholder="mis. Hantu Laut Ambon, pola larangan, ~40 detik"><button class="go">Simpan ide</button></form>
+<section id="plan"><div class="box"><b>Ide harian dari Claude</b> <span id="autoUpd" class="mut"></span><div id="auto"></div></div>
+<form id="ideaF"><label for="idea">Ide cerita baru (tersimpan di browser ini)</label><input id="idea" placeholder="mis. Hantu Laut Ambon, pola larangan, ~40 detik"><button class="go">Simpan ide</button></form>
 <div class="box"><b>Bank ide</b><ul id="ideas"></ul></div><div class="wrap"><table id="planT"></table></div></section>
 <section id="prod" hidden><div class="kpis" id="prodK"></div><div class="wrap"><table id="prodT"></table></div>
 <p class="mut">Produksi (voice, render) tetap di laptop. Data di sini dari <code>python scripts/panel.py --export</code> lalu push.</p></section>
@@ -69,6 +71,20 @@ function matchStories(stories,vids){const live={};
  return live}
 // match-end
 const stageOf=s=>D.live?.[s.slug]?'Terposting':s.stage;
+// --- Ide harian: written each morning to ideas_auto.json by a Claude scheduled task; decisions stay in this browser ---
+let A={ideas:[]};const ST=()=>JSON.parse(LS.getItem('autoState')||'{}'),setST=o=>LS.setItem('autoState',JSON.stringify(o));
+async function loadAuto(){try{A=await (await fetch('ideas_auto.json',{cache:'no-store'})).json()}catch(e){A={ideas:[]}}renderAuto()}
+function renderAuto(){const st=ST(),open=A.ideas.filter(x=>!st[x.id]),ok=A.ideas.filter(x=>st[x.id]=='ok').length,no=A.ideas.filter(x=>st[x.id]=='no').length;
+ $('#autoUpd').textContent=(A.updated?'diperbarui '+A.updated:'belum ada')+' · '+ok+' disetujui · '+no+' ditolak';
+ $('#auto').innerHTML=open.map(x=>'<div class="card" data-id="'+esc(x.id)+'"><b>'+esc(x.judul)+'</b> <span class="mut">'+esc(x.hantu)+' · '+esc(x.daerah)+' · '+esc(x.durasi||'')+'</span><div>'+esc(x.hook)+'</div><div class="mut">Larangan: '+esc(x.larangan)+'</div>'
+  +'<div class="acts"><button class="go" data-a="ok">Setujui</button><button class="sec" data-a="edit">Edit</button><button class="sec" data-a="no">Tolak</button></div></div>').join('')||'<p class="mut">Tidak ada ide baru menunggu.</p>';
+ $('#auto').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const card=b.closest('.card'),x=A.ideas.find(i=>i.id==card.dataset.id),a=b.dataset.a;
+  if(a=='edit'){card.innerHTML='<label>Judul</label><input class="ej" value="'+esc(x.judul)+'"><label>Hook / premis</label><textarea class="eh" rows="3">'+esc(x.hook)+'</textarea><div class="acts"><button class="go" data-a="save">Simpan &amp; setujui</button><button class="sec" data-a="cancel">Batal</button></div>';
+   card.querySelector('[data-a=save]').onclick=()=>decide(x,'ok',card.querySelector('.ej').value.trim()||x.judul,card.querySelector('.eh').value.trim());card.querySelector('[data-a=cancel]').onclick=renderAuto;return}
+  decide(x,a,x.judul,x.hook)})}
+function decide(x,a,judul,hook){const st=ST();st[x.id]=a;setST(st);
+ if(a=='ok'){const m=myIdeas();m.push({text:judul+' — '+hook+' ('+x.hantu+', '+x.daerah+')',at:new Date().toISOString().slice(0,10)});LS.setItem('ideas',JSON.stringify(m))}
+ render();renderAuto()}
 async function load(){D=await (await fetch('data.json',{cache:'no-store'})).json();$('#upd').textContent='Data produksi per '+D.updated;render()}
 function render(){const S=D.stories,mine=myIdeas();
  $('#ideas').innerHTML=D.ideas.map(x=>'<li>'+esc(x.text)+' <span class="mut">'+x.at+' · laptop</span></li>').join('')+mine.map((x,i)=>'<li>'+esc(x.text)+' <span class="mut">'+x.at+'</span> <button class="x" data-r="'+i+'" aria-label="hapus ide">✕</button></li>').join('')||'<li class="mut">Belum ada.</li>';
@@ -129,5 +145,5 @@ $('#refresh').onclick=async()=>{const m=$('#amsg');m.textContent='memuat...';try
  $('#anaK').innerHTML=[['Video',rows.length],['Views',sum('views')],['Likes',sum('likes')],['Komentar',sum('comments')]].map(([k,v])=>'<div class="kpi"><b>'+v.toLocaleString('id')+'</b><span>'+k+'</span></div>').join('');
  $('#anaT').innerHTML='<tr><th>Judul</th><th><span class=mut>sebaran</span></th><th class=n>Views</th><th class=n>Likes</th><th class=n>Komentar</th><th class=n>Like/1k view</th></tr>'+rows.map(x=>'<tr><td><a href="https://youtu.be/'+x.id+'" target="_blank" rel="noopener">'+esc(x.title)+'</a><br><span class=mut>'+x.at+' · '+x.privacy+'</span></td><td style="width:20%"><div class="bar" style="width:'+(x.views/mx*100)+'%"></div></td><td class=n>'+x.views.toLocaleString('id')+'</td><td class=n>'+x.likes+'</td><td class=n>'+x.comments+'</td><td class=n>'+(x.views?(x.likes/x.views*1000).toFixed(1):'-')+'</td></tr>').join('')
 }catch(e){m.innerHTML='<span class=err>'+esc(e.message)+'</span>'}};
-load();
+load();loadAuto();
 </script></body></html>
