@@ -1,0 +1,12 @@
+{
+ "plans": [
+  {"id": "horor", "name": "Cerita Horor Daerah", "brief": "Cerita rakyat hantu daerah Indonesia, pola larangan, ~40 detik, latar kampung dan keluarga"}
+ ],
+ "accounts": [
+  {"id": "yt-horor", "platform": "youtube", "name": "CERITA HOROR DAERAH", "plan": "horor", "auto": true},
+  {"id": "tt-horor", "platform": "tiktok", "name": "TikTok", "plan": "horor"},
+  {"id": "ig-horor", "platform": "instagram", "name": "Instagram", "plan": "horor"},
+  {"id": "fbpro-horor", "platform": "fbpro", "name": "Facebook Pro", "plan": "horor"},
+  {"id": "fbpage-horor", "platform": "fbpage", "name": "Facebook Page", "plan": "horor"}
+ ]
+}

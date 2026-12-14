@@ -21,9 +21,13 @@ form,.box{background:var(--card);border:1px solid var(--line);border-radius:9px;
 label{display:block;color:var(--mut);font-size:12px;margin:8px 0 3px}input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:7px;font:inherit}
 button.go,button.sec{margin-top:12px;border-radius:7px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
 button.go{background:var(--acc);color:#111;border:0}button.sec{background:none;color:var(--tx);border:1px solid var(--line);margin-top:0}
-button.x{background:none;border:0;color:var(--mut);cursor:pointer}.err{color:var(--bad)}.okc{color:var(--ok)}
-.card{border-top:1px solid var(--line);padding:10px 0}.card b{font-size:15px}.card .acts{display:flex;gap:8px;margin-top:6px}.card .acts button{margin:0;padding:5px 12px}
-.bar{height:8px;background:var(--acc);border-radius:4px;min-width:2px}progress{width:100%;margin-top:10px;accent-color:var(--acc)}
+button.go:disabled{opacity:.5;cursor:wait}.err{color:var(--bad)}.okc{color:var(--ok)}
+.card{border-top:1px solid var(--line);padding:12px 0}.card b{font-size:15px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}.acts button{margin:0;padding:6px 12px}
+.post{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:16px}.post iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:9px;background:#000}
+@media(max-width:640px){.post{grid-template-columns:1fr}.post iframe{max-width:260px}}
+.plat{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit}
+.plat svg{width:22px;height:22px;flex:none}.plat[aria-pressed=true]{border-color:var(--acc);color:var(--tx);background:#2a2516}
+.bar{height:8px;background:var(--acc);border-radius:4px;min-width:2px}
 a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style></head><body>
 <header><h1>Panel Shorts</h1><nav role="tablist">
@@ -31,33 +35,40 @@ a{color:var(--acc)}:focus-visible{outline:2px solid var(--acc);outline-offset:2p
 <button role="tab" data-t="post" aria-selected="false">3 Posting</button><button role="tab" data-t="ana" aria-selected="false">4 Analisa</button><button role="tab" data-t="set" aria-selected="false">Setelan</button></nav>
 <div id="acct"><span id="who" class="mut">Belum login YouTube</span><button class="sec" id="login">Login Google</button></div></header>
 <main>
-<p class="mut" id="upd"></p>
+<p class="mut" id="upd"></p><p id="warn" class="err" role="alert"></p>
 <section id="plan"><div class="box"><b>Ide harian dari Claude</b> <span id="autoUpd" class="mut"></span><div id="auto"></div></div>
-<form id="ideaF"><label for="idea">Ide cerita baru (tersimpan di browser ini)</label><input id="idea" placeholder="mis. Hantu Laut Ambon, pola larangan, ~40 detik"><button class="go">Simpan ide</button></form>
-<div class="box"><b>Bank ide</b><ul id="ideas"></ul></div><div class="wrap"><table id="planT"></table></div></section>
+<form id="ideaF"><label for="idea">Ide sendiri (Claude akan menulis naskahnya)</label><input id="idea" placeholder="mis. Hantu Laut Ambon, pola larangan, ~40 detik"><button class="go">Kirim ide</button></form>
+<div class="box"><b>Bank ide disetujui</b> <span class="mut">— Claude menulis naskahnya di tugas pagi berikutnya</span><ul id="ideas"></ul></div><div class="wrap"><table id="planT"></table></div></section>
 <section id="prod" hidden><div class="kpis" id="prodK"></div><div class="wrap"><table id="prodT"></table></div>
-<p class="mut">Produksi (voice, render) tetap di laptop. Data di sini dari <code>python scripts/panel.py --export</code> lalu push.</p></section>
-<section id="post" hidden><form id="postF"><label for="ps">Cerita</label><select id="ps"></select>
-<label for="pf">File video (.mp4 dari out/&lt;slug&gt;/upload)</label><input id="pf" type="file" accept="video/mp4,video/*" required>
-<label for="pth">Thumbnail (opsional, .jpg)</label><input id="pth" type="file" accept="image/jpeg,image/png">
-<label for="pt">Judul (maks 100)</label><input id="pt" maxlength="100" required><label for="pd">Deskripsi</label><textarea id="pd" rows="4"></textarea>
-<label for="pg">Tags (pisah koma)</label><input id="pg" placeholder="cerita horor, misteri, shorts"><label for="pp">Visibilitas</label>
-<select id="pp"><option value="private">Privat (aman, cek dulu)</option><option value="unlisted">Tidak publik</option><option value="public">Publik</option></select>
-<button class="go">Unggah ke YouTube</button> <span id="pmsg" role="status"></span><progress id="prog" value="0" max="1" hidden></progress></form>
-<p class="mut">Gratis via YouTube Data API: ±6 upload/hari. Proyek Google yang belum diaudit: video masuk sebagai privat, ubah ke publik di YouTube Studio. TikTok &amp; Instagram: unggah manual atau Upload-Post Free.</p></section>
+<p class="mut">Produksi (voice, render) di laptop. Data tahap diperbarui Claude tiap pagi.</p></section>
+<section id="post" hidden><p class="mut">Claude menyiapkan paket posting tiap pagi: video sudah diunggah ke YouTube sebagai <b>privat</b>, judul/deskripsi/caption sudah ditulis. Cek, ubah bila perlu, pilih platform, lalu <b>Setujui</b>.</p>
+<div id="queue"></div><div class="box"><b>Sudah diputuskan</b><div id="done"></div></div></section>
 <section id="ana" hidden><button class="go" id="refresh" style="margin-top:0">Ambil statistik channel</button> <span id="amsg" class="mut" role="status"></span><div class="kpis" id="anaK" style="margin-top:14px"></div><div class="wrap"><table id="anaT"></table></div></section>
-<section id="set" hidden><form id="setF"><label for="cid">Google OAuth Client ID (tipe Web application)</label><input id="cid" placeholder="xxxx.apps.googleusercontent.com">
-<button class="go">Simpan</button> <span id="smsg" class="mut"></span></form>
-<div class="box mut">Client ID bukan rahasia dan hanya disimpan di browser ini. Cara membuatnya ada di <a href="SETUP.md">SETUP.md</a>. Login hanya memberi izin ke akun Google Anda sendiri; orang lain yang membuka halaman ini tidak bisa mengunggah ke channel Anda.</div></section>
+<section id="set" hidden><form id="setF">
+<label for="ght">Token GitHub (fine-grained, hanya repo rezaikhy/panel-shorts, izin Contents: Read and write)</label><input id="ght" type="password" autocomplete="off" placeholder="github_pat_...">
+<button class="go">Simpan</button> <span id="smsg" class="mut" role="status"></span></form>
+<div class="box mut">Token hanya disimpan di browser ini dan dipakai untuk menyimpan keputusan Anda (Setujui/Edit/Tolak) ke repo, supaya Claude di laptop bisa membacanya. Buat token di github.com → Settings → Developer settings → Fine-grained tokens. Jangan pakai token ini di komputer orang lain.</div></section>
 </main><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LS=window.localStorage,API='https://www.googleapis.com/youtube/v3/',SCOPE='https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
-const CID_DEFAULT='455805855239-pc7urvlmm4vr1hi5sl55rc7us3nc0ail.apps.googleusercontent.com'; // public OAuth client id, not a secret
-let D={stories:[],ideas:[],stages:[]},token=null,tokenExp=0,client=null;
+const LS=window.localStorage,API='https://www.googleapis.com/youtube/v3/',SCOPE='https://www.googleapis.com/auth/youtube';
+const CID='455805855239-pc7urvlmm4vr1hi5sl55rc7us3nc0ail.apps.googleusercontent.com'; // public OAuth client id, not a secret
+const GH='https://api.github.com/repos/rezaikhy/panel-shorts/contents/decisions.json';
+let D={stories:[],ideas:[],stages:[]},A={ideas:[]},Q={posts:[]},DEC={ideas:{},posts:{},manual:[]},token=null,tokenExp=0;
+const today=()=>new Date().toISOString().slice(0,10);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x==b));
  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!=b.dataset.t)});
-const myIdeas=()=>JSON.parse(LS.getItem('ideas')||'[]');
-const pipe=st=>'<span class="pipe" aria-label="'+st+'">'+D.stages.slice(1).map((s,i)=>'<i class="'+(i<D.stages.indexOf(st)?'on':'')+'"></i>').join('')+'</span>';
+const getJSON=async(u,d)=>{try{const r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():d}catch(e){return d}};
+// --- decisions.json: the way back to Claude on the laptop (read by its morning task) ---
+const ghHead=()=>({Authorization:'Bearer '+LS.getItem('ght'),Accept:'application/vnd.github+json'});
+async function loadDec(){let d=null;
+ if(LS.getItem('ght')){try{const r=await fetch(GH+'?ref=main',{headers:ghHead(),cache:'no-store'});if(r.ok)d=JSON.parse(decodeURIComponent(escape(atob((await r.json()).content.replace(/\n/g,'')))))}catch(e){}}
+ d=d||await getJSON('decisions.json',{});DEC={ideas:{},posts:{},manual:[],...d}}
+async function saveDec(msg){if(!LS.getItem('ght'))throw new Error('Isi token GitHub di tab Setelan dulu, supaya keputusan sampai ke Claude.');
+ const cur=await fetch(GH+'?ref=main',{headers:ghHead(),cache:'no-store'}),sha=cur.ok?(await cur.json()).sha:undefined;
+ const r=await fetch(GH,{method:'PUT',headers:ghHead(),body:JSON.stringify({message:msg,branch:'main',sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(DEC,null,1))))})});
+ if(!r.ok)throw new Error('GitHub: '+((await r.json().catch(()=>({}))).message||r.status))}
+const warn=e=>{$('#warn').textContent=e?e.message||e:''};
+async function act(btn,fn){btn.disabled=true;warn();try{await fn()}catch(e){warn(e)}finally{btn.disabled=false}}
 // match-start: a channel video counts as a story's post when its title carries the slug or most words of a planned title
 const STOP=new Set('dan di ke dari yang ini itu kalau ada jangan dia untuk dengan pada saat'.split(' '));
 const words=t=>String(t).toLowerCase().replace(/#\S+/g,' ').replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>2&&!STOP.has(w));
@@ -70,46 +81,70 @@ function matchStories(stories,vids){const live={};
   if(best&&bs>=0.7&&!live[best.slug])live[best.slug]=v}
  return live}
 // match-end
-const stageOf=s=>D.live?.[s.slug]?'Terposting':s.stage;
-// --- Ide harian: written each morning to ideas_auto.json by a Claude scheduled task; decisions stay in this browser ---
-let A={ideas:[]};const ST=()=>JSON.parse(LS.getItem('autoState')||'{}'),setST=o=>LS.setItem('autoState',JSON.stringify(o));
-async function loadAuto(){try{A=await (await fetch('ideas_auto.json',{cache:'no-store'})).json()}catch(e){A={ideas:[]}}renderAuto()}
-function renderAuto(){const st=ST(),open=A.ideas.filter(x=>!st[x.id]),ok=A.ideas.filter(x=>st[x.id]=='ok').length,no=A.ideas.filter(x=>st[x.id]=='no').length;
- $('#autoUpd').textContent=(A.updated?'diperbarui '+A.updated:'belum ada')+' · '+ok+' disetujui · '+no+' ditolak';
- $('#auto').innerHTML=open.map(x=>'<div class="card" data-id="'+esc(x.id)+'"><b>'+esc(x.judul)+'</b> <span class="mut">'+esc(x.hantu)+' · '+esc(x.daerah)+' · '+esc(x.durasi||'')+'</span><div>'+esc(x.hook)+'</div><div class="mut">Larangan: '+esc(x.larangan)+'</div>'
-  +'<div class="acts"><button class="go" data-a="ok">Setujui</button><button class="sec" data-a="edit">Edit</button><button class="sec" data-a="no">Tolak</button></div></div>').join('')||'<p class="mut">Tidak ada ide baru menunggu.</p>';
- $('#auto').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const card=b.closest('.card'),x=A.ideas.find(i=>i.id==card.dataset.id),a=b.dataset.a;
-  if(a=='edit'){card.innerHTML='<label>Judul</label><input class="ej" value="'+esc(x.judul)+'"><label>Hook / premis</label><textarea class="eh" rows="3">'+esc(x.hook)+'</textarea><div class="acts"><button class="go" data-a="save">Simpan &amp; setujui</button><button class="sec" data-a="cancel">Batal</button></div>';
-   card.querySelector('[data-a=save]').onclick=()=>decide(x,'ok',card.querySelector('.ej').value.trim()||x.judul,card.querySelector('.eh').value.trim());card.querySelector('[data-a=cancel]').onclick=renderAuto;return}
-  decide(x,a,x.judul,x.hook)})}
-function decide(x,a,judul,hook){const st=ST();st[x.id]=a;setST(st);
- if(a=='ok'){const m=myIdeas();m.push({text:judul+' — '+hook+' ('+x.hantu+', '+x.daerah+')',at:new Date().toISOString().slice(0,10)});LS.setItem('ideas',JSON.stringify(m))}
- render();renderAuto()}
-async function load(){D=await (await fetch('data.json',{cache:'no-store'})).json();$('#upd').textContent='Data produksi per '+D.updated;render()}
-function render(){const S=D.stories,mine=myIdeas();
- $('#ideas').innerHTML=D.ideas.map(x=>'<li>'+esc(x.text)+' <span class="mut">'+x.at+' · laptop</span></li>').join('')+mine.map((x,i)=>'<li>'+esc(x.text)+' <span class="mut">'+x.at+'</span> <button class="x" data-r="'+i+'" aria-label="hapus ide">✕</button></li>').join('')||'<li class="mut">Belum ada.</li>';
- $('#ideas').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const m=myIdeas();m.splice(+b.dataset.r,1);LS.setItem('ideas',JSON.stringify(m));render()});
+const stageOf=s=>D.live?.[s.slug]||DEC.posts[s.slug]?.s=='ok'?'Terposting':s.stage;
+const pipe=st=>'<span class="pipe" aria-label="'+st+'">'+D.stages.slice(1).map((s,i)=>'<i class="'+(i<D.stages.indexOf(st)?'on':'')+'"></i>').join('')+'</span>';
+async function load(){[D,A,Q,ACC]=await Promise.all([getJSON('data.json',D),getJSON('ideas_auto.json',{ideas:[]}),getJSON('posts_queue.json',{posts:[]}),getJSON('accounts.json',ACC)]);await loadDec();
+ $('#upd').textContent='Data produksi per '+D.updated+(LS.getItem('ght')?'':' · token GitHub belum diisi (tab Setelan)');renderAll()}
+function renderAll(){render();renderAuto();renderQueue()}
+// --- Plan ---
+function render(){const S=D.stories;
+ const ok=A.ideas.filter(x=>DEC.ideas[x.id]?.s=='ok').map(x=>({text:DEC.ideas[x.id].judul+' — '+DEC.ideas[x.id].hook,at:DEC.ideas[x.id].at,src:x.hantu+', '+x.daerah}));
+ $('#ideas').innerHTML=[...ok,...DEC.manual.map(m=>({...m,src:'ide sendiri'})),...D.ideas.map(m=>({...m,src:'laptop'}))].map(x=>'<li>'+esc(x.text)+' <span class="mut">'+esc(x.src)+' · '+esc(x.at)+'</span></li>').join('')||'<li class="mut">Belum ada.</li>';
  $('#planT').innerHTML='<tr><th>Cerita</th><th>Judul kerja</th><th>Kandidat judul unggah</th><th>Durasi</th></tr>'+S.map(s=>'<tr><td>'+esc(s.slug)+'</td><td>'+esc(s.judul)+'</td><td>'+(s.kandidat.map(esc).join('<br>')||'<span class=mut>-</span>')+'</td><td class="mut">'+esc(s.durasi.split(' (')[0])+'</td></tr>').join('');
  const c={};S.forEach(s=>c[stageOf(s)]=(c[stageOf(s)]||0)+1);
  $('#prodK').innerHTML=D.stages.slice(1).map(k=>'<div class="kpi"><b>'+(c[k]||0)+'</b><span>'+k+'</span></div>').join('');
- $('#prodT').innerHTML='<tr><th>Cerita</th><th>Tahap</th><th>Progres</th><th>File</th></tr>'+S.map(s=>'<tr><td>'+esc(s.slug)+'</td><td><span class="pill s-'+stageOf(s).split(' ')[0]+'">'+stageOf(s)+'</span></td><td>'+pipe(stageOf(s))+'</td><td class="mut">'+(D.live?.[s.slug]?'<a href="https://youtu.be/'+D.live[s.slug].id+'" target="_blank" rel="noopener">'+esc(D.live[s.slug].title)+'</a>':esc(s.video||s.draft))+'</td></tr>').join('');
- const cur=$('#ps').value;$('#ps').innerHTML=S.map(s=>'<option value="'+esc(s.slug)+'">'+esc(s.slug)+' · '+stageOf(s)+'</option>').join('');
- const r=cur||S.find(s=>s.video&&!D.live?.[s.slug])?.slug;if(r)$('#ps').value=r;if(!$('#pt').value)fillTitle()}
-function fillTitle(){const s=D.stories.find(x=>x.slug==$('#ps').value);if(s)$('#pt').value=s.kandidat[0]||s.judul}
-$('#ps').onchange=()=>{$('#pt').value='';fillTitle()};
-$('#ideaF').onsubmit=e=>{e.preventDefault();const t=$('#idea').value.trim();if(!t)return;const m=myIdeas();m.push({text:t.slice(0,300),at:new Date().toISOString().slice(0,10)});LS.setItem('ideas',JSON.stringify(m));$('#idea').value='';render()};
+ $('#prodT').innerHTML='<tr><th>Cerita</th><th>Tahap</th><th>Progres</th><th>File / video</th></tr>'+S.map(s=>'<tr><td>'+esc(s.slug)+'</td><td><span class="pill s-'+stageOf(s).split(' ')[0]+'">'+stageOf(s)+'</span></td><td>'+pipe(stageOf(s))+'</td><td class="mut">'+(D.live?.[s.slug]?'<a href="https://youtu.be/'+D.live[s.slug].id+'" target="_blank" rel="noopener">'+esc(D.live[s.slug].title)+'</a>':esc(s.video||s.draft))+'</td></tr>').join('')}
+function renderAuto(){const open=A.ideas.filter(x=>!DEC.ideas[x.id]),n=s=>A.ideas.filter(x=>DEC.ideas[x.id]?.s==s).length;
+ $('#autoUpd').textContent=(A.updated?'diperbarui '+A.updated:'belum ada')+' · '+n('ok')+' disetujui · '+n('no')+' ditolak';
+ $('#auto').innerHTML=open.map(x=>'<div class="card" data-id="'+esc(x.id)+'"><b>'+esc(x.judul)+'</b> <span class="pill">'+esc(planName(x.plan||'horor'))+'</span> <span class="mut">'+esc(x.hantu)+' · '+esc(x.daerah)+' · '+esc(x.durasi||'')+'</span><div>'+esc(x.hook)+'</div><div class="mut">Larangan: '+esc(x.larangan)+'</div>'
+  +'<div class="acts"><button class="go" data-a="ok">Setujui</button><button class="sec" data-a="edit">Edit</button><button class="sec" data-a="no">Tolak</button></div></div>').join('')||'<p class="mut">Tidak ada ide baru menunggu.</p>';
+ $('#auto').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const card=b.closest('.card'),x=A.ideas.find(i=>i.id==card.dataset.id);
+  if(b.dataset.a=='edit'){card.innerHTML='<label>Judul</label><input class="ej" value="'+esc(x.judul)+'"><label>Hook / premis</label><textarea class="eh" rows="3">'+esc(x.hook)+'</textarea><div class="acts"><button class="go" data-a="save">Simpan &amp; setujui</button><button class="sec" data-a="cancel">Batal</button></div>';
+   const sv=card.querySelector('[data-a=save]');sv.onclick=()=>decideIdea(sv,x,'ok',card.querySelector('.ej').value.trim()||x.judul,card.querySelector('.eh').value.trim()||x.hook);card.querySelector('[data-a=cancel]').onclick=renderAuto;return}
+  decideIdea(b,x,b.dataset.a,x.judul,x.hook)})}
+function decideIdea(btn,x,s,judul,hook){act(btn,async()=>{DEC.ideas[x.id]={s,judul,hook,plan:x.plan||'horor',hantu:x.hantu,daerah:x.daerah,larangan:x.larangan,at:today()};
+ try{await saveDec((s=='ok'?'Setujui':'Tolak')+' ide '+x.id)}catch(e){delete DEC.ideas[x.id];throw e}renderAll()})}
+$('#ideaF').onsubmit=e=>{e.preventDefault();const t=$('#idea').value.trim();if(!t)return;
+ act(e.submitter||$('#ideaF button'),async()=>{DEC.manual.push({text:t.slice(0,300),at:today()});try{await saveDec('Ide sendiri')}catch(err){DEC.manual.pop();throw err}$('#idea').value='';render()})};
+// --- Posting: review what Claude prepared, then approve ---
+const ICON={youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0000"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>',
+ tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#000"/><path d="M13.5 5h2.2c.2 1.6 1.3 2.8 2.8 3v2.2c-1.1 0-2-.3-2.8-.9v5.2a4.2 4.2 0 1 1-4.2-4.2v2.3a1.9 1.9 0 1 0 2 1.9z" fill="#25F4EE" transform="translate(-.6 -.4)"/><path d="M13.5 5h2.2c.2 1.6 1.3 2.8 2.8 3v2.2c-1.1 0-2-.3-2.8-.9v5.2a4.2 4.2 0 1 1-4.2-4.2v2.3a1.9 1.9 0 1 0 2 1.9z" fill="#FE2C55" transform="translate(.6 .4)"/><path d="M13.5 5h2.2c.2 1.6 1.3 2.8 2.8 3v2.2c-1.1 0-2-.3-2.8-.9v5.2a4.2 4.2 0 1 1-4.2-4.2v2.3a1.9 1.9 0 1 0 2 1.9z" fill="#fff"/></svg>',
+ instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".4" stop-color="#FA7E1E"/><stop offset=".7" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg>',
+ fbpage:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.8H9v2.4h2v6z" fill="#fff"/></svg>'};
+ICON.fbpro=ICON.fbpage.replace('</svg>','<rect x="12" y="15" width="12" height="9" rx="2" fill="#0f1115"/><text x="18" y="22" font-size="7" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">PRO</text></svg>');
+// accounts.json: one entry per social account; several accounts may share a platform, each with its own content plan
+const URL_OF={tiktok:'https://www.tiktok.com/tiktokstudio/upload',instagram:'https://www.instagram.com/',fbpage:'https://business.facebook.com/latest/reels_composer',fbpro:'https://www.facebook.com/reels/create',youtube:'https://studio.youtube.com/'};
+let ACC={plans:[],accounts:[]};const accOf=id=>ACC.accounts.find(a=>a.id==id),planName=id=>ACC.plans.find(p=>p.id==id)?.name||id||'';
+const capOf=p=>(p.caption||p.judul)+'\n\n'+(p.hashtags||'');
+function platBtns(p,sel){return ACC.accounts.map(a=>'<button type="button" class="plat" data-p="'+esc(a.id)+'" aria-pressed="'+sel.includes(a.id)+'" title="'+esc(planName(a.plan))+'">'+(ICON[a.platform]||'')+'<span>'+esc(a.name)+' <span class="mut">· '+esc(planName(a.plan))+'</span></span></button>').join('')}
+function semiBtns(p,ids){return ids.map(accOf).filter(a=>a&&!a.auto).map(a=>'<button type="button" class="plat" data-open="'+esc(a.id)+'" aria-pressed="true">'+(ICON[a.platform]||'')+'<span>Salin caption &amp; buka '+esc(a.name)+'</span></button>').join('')}
+function renderQueue(){const open=Q.posts.filter(p=>!DEC.posts[p.slug]),done=Q.posts.filter(p=>DEC.posts[p.slug]);
+ $('#queue').innerHTML=open.map(p=>'<div class="box post" data-slug="'+esc(p.slug)+'"><div><iframe src="https://www.youtube.com/embed/'+esc(p.video_id)+'" title="Pratinjau '+esc(p.judul)+'" allowfullscreen loading="lazy"></iframe><a class="mut" href="https://studio.youtube.com/video/'+esc(p.video_id)+'/edit" target="_blank" rel="noopener">Buka di YouTube Studio</a></div><div>'
+  +'<b>'+esc(p.slug)+'</b> <span class="pill">'+esc(planName(p.plan||'horor'))+'</span> <span class="mut">disiapkan '+esc(p.at)+' · file '+esc(p.file||'')+'</span>'
+  +'<label>Judul YouTube</label><input class="qj" maxlength="100" value="'+esc(p.judul)+'"><label>Deskripsi YouTube</label><textarea class="qd" rows="4">'+esc(p.deskripsi)+'</textarea>'
+  +'<label>Tags</label><input class="qt" value="'+esc((p.tags||[]).join(', '))+'"><label>Caption TikTok / Reels</label><textarea class="qc" rows="3">'+esc(p.caption)+'</textarea><label>Hashtag</label><input class="qh" value="'+esc(p.hashtags)+'">'
+  +'<label>Posting ke</label><div class="acts">'+platBtns(p,p.accounts||ACC.accounts.filter(a=>a.plan==(p.plan||'horor')&&a.platform!='fbpage').map(a=>a.id))+'</div>'
+  +'<div class="acts"><button class="go" data-a="ok">Setujui &amp; posting</button><button class="sec" data-a="no">Tolak</button></div></div></div>').join('')||'<p class="mut">Belum ada paket posting menunggu. Claude menyiapkannya tiap pagi untuk video final di out/&lt;cerita&gt;/upload.</p>';
+ $('#done').innerHTML=done.map(p=>{const d=DEC.posts[p.slug];return '<div class="card" data-slug="'+esc(p.slug)+'"><b>'+esc(d.judul||p.judul)+'</b> <span class="'+(d.s=='ok'?'okc':'err')+'">'+(d.s=='ok'?'disetujui':'ditolak')+'</span> <span class="mut">'+esc(d.at)+(d.yt?' · YouTube: '+esc(d.yt):'')+'</span>'
+  +(d.s=='ok'?'<div class="acts">'+semiBtns(p,d.accounts||[])+'</div>':'')+'</div>'}).join('')||'<p class="mut">Belum ada.</p>';
+ document.querySelectorAll('#queue .plat').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true'));
+ document.querySelectorAll('#queue [data-a]').forEach(b=>b.onclick=()=>decidePost(b));
+ document.querySelectorAll('#done [data-open]').forEach(b=>b.onclick=async()=>{const p=Q.posts.find(x=>x.slug==b.closest('.card').dataset.slug),d=DEC.posts[p.slug];
+  try{await navigator.clipboard.writeText((d.caption||p.caption)+'\n\n'+(d.hashtags||p.hashtags||''))}catch(e){}window.open(URL_OF[accOf(b.dataset.open)?.platform]||'about:blank','_blank','noopener');
+  b.querySelector('span').textContent='Caption tersalin — unggah file '+(p.file||'')})}
+function decidePost(btn){const box=btn.closest('.post'),p=Q.posts.find(x=>x.slug==box.dataset.slug),v=c=>box.querySelector(c).value.trim();
+ act(btn,async()=>{const d={s:btn.dataset.a,at:today(),judul:v('.qj'),deskripsi:v('.qd'),tags:v('.qt').split(',').map(x=>x.trim()).filter(Boolean),caption:v('.qc'),hashtags:v('.qh'),
+  accounts:[...box.querySelectorAll('.plat[aria-pressed=true]')].map(b=>b.dataset.p)};
+  if(d.s=='ok'&&d.accounts.some(id=>accOf(id)?.auto)){ // publish now: the video is already on YouTube as private
+   await api('videos?part=snippet,status',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.video_id,
+    snippet:{title:d.judul.slice(0,100),description:d.deskripsi.slice(0,5000),tags:d.tags,categoryId:'24'},status:{privacyStatus:'public',selfDeclaredMadeForKids:false}})});d.yt='publik'}
+  DEC.posts[p.slug]=d;try{await saveDec((d.s=='ok'?'Setujui':'Tolak')+' posting '+p.slug)}catch(e){delete DEC.posts[p.slug];throw e}renderAll()})}
 // --- Google sign-in (token stays in memory, never stored) ---
-$('#cid').value=LS.getItem('cid')||CID_DEFAULT;
-$('#setF').onsubmit=e=>{e.preventDefault();LS.setItem('cid',$('#cid').value.trim());client=null;$('#smsg').textContent='Tersimpan.'};
-function getToken(){return new Promise((ok,no)=>{
- if(token&&Date.now()<tokenExp)return ok(token);
- const cid=LS.getItem('cid')||CID_DEFAULT;if(!cid)return no(new Error('Isi Client ID di tab Setelan dulu.'));
+function getToken(){return new Promise((ok,no)=>{if(token&&Date.now()<tokenExp)return ok(token);
  if(!window.google?.accounts?.oauth2)return no(new Error('Script login Google belum termuat, coba lagi.'));
- client=google.accounts.oauth2.initTokenClient({client_id:cid,scope:SCOPE,callback:r=>{
-  if(r.error)return no(new Error(r.error));token=r.access_token;tokenExp=Date.now()+(r.expires_in-60)*1000;whoami();ok(token)}});
- client.requestAccessToken()})}
+ google.accounts.oauth2.initTokenClient({client_id:CID,scope:SCOPE,callback:r=>{if(r.error)return no(new Error(r.error));token=r.access_token;tokenExp=Date.now()+(r.expires_in-60)*1000;whoami();ok(token)}}).requestAccessToken()})}
 async function api(path,opt={}){const t=await getToken();const r=await fetch(path.startsWith('http')?path:API+path,{...opt,headers:{Authorization:'Bearer '+t,...(opt.headers||{})}});
- if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error?.message||r.status);return r}
+ if(!r.ok)throw new Error('YouTube: '+((await r.json().catch(()=>({}))).error?.message||r.status));return r}
 async function whoami(){try{const j=await (await api('channels?part=snippet&mine=true')).json();$('#who').textContent=j.items?.[0]?.snippet?.title||'Login (tanpa channel)';$('#who').className='okc';syncLive(await channelVideos())}catch(e){}}
 function syncLive(rows){D.live=matchStories(D.stories,rows);render()}
 async function channelVideos(){
@@ -118,26 +153,8 @@ async function channelVideos(){
  let rows=[];for(let i=0;i<ids.length;i+=50){const j=await (await api('videos?part=snippet,statistics,status&id='+ids.slice(i,i+50).join(','))).json();
   rows.push(...j.items.map(v=>({id:v.id,title:v.snippet.title,at:v.snippet.publishedAt.slice(0,10),privacy:v.status.privacyStatus,views:+(v.statistics.viewCount||0),likes:+(v.statistics.likeCount||0),comments:+(v.statistics.commentCount||0)})))}
  return rows}
-$('#login').onclick=()=>getToken().catch(e=>alert(e.message));
-// --- Posting: resumable upload straight from the browser to YouTube ---
-$('#postF').onsubmit=async e=>{e.preventDefault();const f=$('#pf').files[0],msg=$('#pmsg'),prog=$('#prog');if(!f)return;
- if($('#pp').value=='public'&&!confirm('Unggah sebagai PUBLIK?'))return;
- try{msg.textContent='Menyiapkan...';
-  const meta={snippet:{title:$('#pt').value.trim().slice(0,100),description:$('#pd').value.slice(0,5000),tags:$('#pg').value.split(',').map(x=>x.trim()).filter(Boolean),categoryId:'24'},
-   status:{privacyStatus:$('#pp').value,selfDeclaredMadeForKids:false}};
-  const init=await api('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{method:'POST',
-   headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':f.type||'video/mp4','X-Upload-Content-Length':f.size},body:JSON.stringify(meta)});
-  const loc=init.headers.get('Location');if(!loc)throw new Error('YouTube tidak memberi alamat upload');
-  prog.hidden=false;prog.value=0;
-  const vid=await new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('PUT',loc);x.setRequestHeader('Authorization','Bearer '+token);
-   x.upload.onprogress=ev=>{prog.value=ev.loaded/ev.total;msg.textContent='Mengunggah '+Math.round(ev.loaded/ev.total*100)+'%'};
-   x.onload=()=>x.status<300?ok(JSON.parse(x.responseText).id):no(new Error('upload gagal '+x.status+' '+x.responseText.slice(0,200)));
-   x.onerror=()=>no(new Error('koneksi putus'));x.send(f)});
-  const th=$('#pth').files[0];
-  if(th)await api('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId='+vid,{method:'POST',headers:{'Content-Type':th.type},body:th}).catch(e=>msg.dataset.th=' (thumbnail dilewati: '+e.message+')');
-  msg.innerHTML='<span class=okc>Selesai:</span> <a href="https://youtu.be/'+vid+'" target="_blank" rel="noopener">youtu.be/'+vid+'</a>'+esc(msg.dataset.th||'');
- }catch(err){msg.innerHTML='<span class=err>'+esc(err.message)+'</span>'}};
-// --- Analisa: every upload on the channel ---
+$('#login').onclick=()=>getToken().catch(e=>warn(e));
+// --- Analisa ---
 $('#refresh').onclick=async()=>{const m=$('#amsg');m.textContent='memuat...';try{
  const rows=await channelVideos();syncLive(rows);
  rows.sort((a,b)=>b.views-a.views);const sum=k=>rows.reduce((a,x)=>a+x[k],0),mx=Math.max(1,...rows.map(x=>x.views));
@@ -145,5 +162,10 @@ $('#refresh').onclick=async()=>{const m=$('#amsg');m.textContent='memuat...';try
  $('#anaK').innerHTML=[['Video',rows.length],['Views',sum('views')],['Likes',sum('likes')],['Komentar',sum('comments')]].map(([k,v])=>'<div class="kpi"><b>'+v.toLocaleString('id')+'</b><span>'+k+'</span></div>').join('');
  $('#anaT').innerHTML='<tr><th>Judul</th><th><span class=mut>sebaran</span></th><th class=n>Views</th><th class=n>Likes</th><th class=n>Komentar</th><th class=n>Like/1k view</th></tr>'+rows.map(x=>'<tr><td><a href="https://youtu.be/'+x.id+'" target="_blank" rel="noopener">'+esc(x.title)+'</a><br><span class=mut>'+x.at+' · '+x.privacy+'</span></td><td style="width:20%"><div class="bar" style="width:'+(x.views/mx*100)+'%"></div></td><td class=n>'+x.views.toLocaleString('id')+'</td><td class=n>'+x.likes+'</td><td class=n>'+x.comments+'</td><td class=n>'+(x.views?(x.likes/x.views*1000).toFixed(1):'-')+'</td></tr>').join('')
 }catch(e){m.innerHTML='<span class=err>'+esc(e.message)+'</span>'}};
-load();loadAuto();
+// --- Setelan ---
+$('#ght').value=LS.getItem('ght')||'';
+$('#setF').onsubmit=e=>{e.preventDefault();const t=$('#ght').value.trim();t?LS.setItem('ght',t):LS.removeItem('ght');
+ act(e.submitter||$('#setF button'),async()=>{if(!t){$('#smsg').textContent='Token dihapus.';return}const r=await fetch('https://api.github.com/repos/rezaikhy/panel-shorts',{headers:ghHead()});
+  const j=await r.json();$('#smsg').textContent=r.ok&&j.permissions?.push?'Token OK: bisa menyimpan ke repo.':'Token tidak punya izin tulis ke repo panel-shorts.';await load()})};
+load();
 </script></body></html>
