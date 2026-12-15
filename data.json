@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 07:08",
+ "updated": "2026-12-16 07:53",
  "stages": [
   "Ide",
   "Naskah",
@@ -44,6 +44,22 @@
    "jenis": "fiksi (cerita rakyat Orang Bunian, Sumatra)",
    "durasi": "~60 detik (vertikal 9:16, YouTube Shorts)",
    "kandidat": [],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "geunteut",
+   "judul": "Jalan Terang Saat Magrib",
+   "jenis": "fiksi (cerita rakyat Geunteut, Aceh)",
+   "durasi": "~36-40 detik (vertikal 9:16, YouTube Shorts), ±90 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Geunteut: Jangan Ikuti Jalan Terang Saat Magrib",
+    "Kalau Sendirian Saat Magrib, Raba Rambutmu"
+   ],
    "stage": "Voice",
    "video": "",
    "draft": "",

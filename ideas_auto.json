@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-15 07:08",
+ "updated": "2026-12-16 07:53",
  "ideas": [
+  {
+   "id": "20261216-horor-1",
+   "plan": "horor",
+   "judul": "Songko: Jangan Pulang Sendirian Lewat Kebun Cengkih",
+   "hantu": "Songko",
+   "daerah": "Minahasa, Sulawesi Utara",
+   "larangan": "Anak gadis tidak boleh pulang sendirian lewat kebun setelah gelap, karena Songko mengintai dari balik pohon",
+   "hook": "Oma sudah pesan, tunggu Papa kalau pulang malam. Tapi Meiske nekat lewat kebun cengkih sendirian, dan di antara batang pohon ada dua titik merah yang ikut berjalan.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261216-horor-2",
+   "plan": "horor",
+   "judul": "Leled Samak: Jangan Duduk di Tikar yang Hanyut di Sungai",
+   "hantu": "Leled Samak",
+   "daerah": "Sunda, Jawa Barat",
+   "larangan": "Anak tidak boleh menyentuh atau menaiki tikar yang mengambang di sungai, karena tikar itu bisa menggulung sendiri",
+   "hook": "Ada tikar pandan bagus mengambang di leuwi, padahal tidak ada yang mencuci hari itu. Saat Asep mengulurkan tangan, pinggir tikar itu pelan-pelan menggulung ke arahnya.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261216-horor-3",
+   "plan": "horor",
+   "judul": "Banaspati: Jangan Lepas Kaki dari Tanah Saat Api Itu Datang",
+   "hantu": "Banaspati",
+   "daerah": "Jawa, Jawa Timur",
+   "larangan": "Kalau bertemu bola api melayang di malam hari, jangan panik dan jangan memanjat; telapak kaki harus tetap menyentuh tanah",
+   "hook": "Mbah bilang, kalau ada api melayang di sawah, lepas sandalmu dan diam. Bagas malah memanjat pohon, dan api sekecil kepalan tangan itu mulai membesar.",
+   "durasi": "~40 detik"
+  },
   {
    "id": "20261215-horor-1",
    "plan": "horor",
