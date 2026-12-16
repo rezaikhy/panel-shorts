@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-16 07:53",
+ "updated": "2026-12-17 08:23",
  "ideas": [
+  {
+   "id": "20261217-horor-1",
+   "plan": "horor",
+   "judul": "Orang Bati: Jangan Main di Luar Saat Kampung Sudah Gelap",
+   "hantu": "Orang Bati",
+   "daerah": "Seram, Maluku",
+   "larangan": "Anak kecil tidak boleh bermain di luar rumah setelah gelap, karena Orang Bati turun dari gunung mencari anak-anak",
+   "hook": "Semua anak sudah masuk rumah, tinggal Onco yang masih mengejar bola di ujung kampung. Lalu bayangan bersayap lebar melintas di tanah, padahal tidak ada burung sebesar itu di Seram.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261217-horor-2",
+   "plan": "horor",
+   "judul": "Poppo: Jangan Keluar Saat Ada Kepakan di Atap",
+   "hantu": "Poppo",
+   "daerah": "Bugis-Makassar, Sulawesi Selatan",
+   "larangan": "Anak tidak boleh berkeliaran di luar rumah malam hari, apalagi saat terdengar kepakan di atap, karena Poppo sedang terbang mencari mangsa",
+   "hook": "Ada bunyi kepakan di atap, tapi bukan suara sayap berbulu. Nenek menahan tangan Baso di depan pintu, karena yang hinggap di atas rumah itu berwajah seperti tetangga mereka.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261217-horor-3",
+   "plan": "horor",
+   "judul": "Hantuen: Jangan Ikut Pulang Orang Asing dari Hulu",
+   "hantu": "Hantuen",
+   "daerah": "Dayak Ngaju, Kalimantan Tengah",
+   "larangan": "Anak tidak boleh ikut pulang dengan orang asing yang rumahnya terpencil di hutan, karena Hantuen hidup menyamar seperti manusia biasa",
+   "hook": "Orang itu ramah, bicaranya sama seperti orang kampung, dan rumahnya di hulu sungai. Tapi Tambi pernah berpesan, Hantuen juga tampak seperti manusia sampai malam tiba.",
+   "durasi": "~40 detik"
+  },
   {
    "id": "20261216-horor-1",
    "plan": "horor",

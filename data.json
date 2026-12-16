@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 07:53",
+ "updated": "2026-12-17 08:23",
  "stages": [
   "Ide",
   "Naskah",
@@ -15,6 +15,22 @@
    "jenis": "fiksi (cerita rakyat Antu Banyu, Sungai Musi)",
    "durasi": "~30 detik (v2: latar dipangkas, lihat SCRIPT.v1.md untuk versi tayang 5 Des) (vertikal 9:16, YouTube Shorts)",
    "kandidat": [],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "bajuhijau",
+   "judul": "Baju Hijau di Pantai Selatan",
+   "jenis": "fiksi (pantangan baju hijau, Pantai Parangtritis, Yogyakarta)",
+   "durasi": "35-40 detik (vertikal 9:16, YouTube Shorts), ±90 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Jangan Pakai Baju Hijau ke Pantai Selatan",
+    "Baju Hijau Itu Pulang Sendiri dari Pantai Selatan"
+   ],
    "stage": "Voice",
    "video": "",
    "draft": "",
