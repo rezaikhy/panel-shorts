@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 08:23",
+ "updated": "2026-12-18 08:06",
  "stages": [
   "Ide",
   "Naskah",
@@ -191,14 +191,14 @@
   },
   {
    "slug": "sandekala",
-   "judul": "Sandekala: Jangan Main di Luar Saat Magrib",
+   "judul": "Petak Umpet Saat Magrib",
    "jenis": "fiksi (cerita rakyat Sandekala, Sunda, Jawa Barat)",
-   "durasi": "~40 detik (vertikal 9:16, YouTube Shorts), ±100 kata termasuk ajakan subscribe",
+   "durasi": "35-40 detik (vertikal 9:16, YouTube Shorts), ±90 kata termasuk ajakan subscribe",
    "kandidat": [
-    "Jangan Main di Luar Saat Magrib, Sandekala Sedang Lewat",
-    "Sandekala: Suara Nenek dari Rumpun Bambu"
+    "Sandekala: Jangan Main Petak Umpet Saat Magrib",
+    "Yang Bilang \"Ketemu\" Bukan Temanmu"
    ],
-   "stage": "Naskah",
+   "stage": "Voice",
    "video": "",
    "draft": "",
    "thumb": "",

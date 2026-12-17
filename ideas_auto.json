@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-17 08:23",
+ "updated": "2026-12-18 08:07",
  "ideas": [
+  {
+   "id": "20261218-horor-1",
+   "plan": "horor",
+   "judul": "Tuyul: Jangan Tinggalkan Uang Jajan di Atas Meja",
+   "hantu": "Tuyul",
+   "daerah": "Jawa, Jawa Tengah",
+   "larangan": "Uang tidak boleh ditinggal terbuka di meja semalaman; nenek menaruh baskom air dan kepiting di sudut rumah",
+   "hook": "Uang celengan Dimas berkurang tiap pagi, padahal pintu terkunci. Malam itu dia pura-pura tidur dan mendengar langkah kecil berlari ke arah meja.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261218-horor-2",
+   "plan": "horor",
+   "judul": "Orang Pendek: Jangan Ikuti Jejak Kecil di Hutan Kerinci",
+   "hantu": "Orang Pendek",
+   "daerah": "Kerinci, Jambi",
+   "larangan": "Saat ikut ke ladang di tepi hutan, anak tidak boleh mengikuti jejak kaki kecil yang masuk ke dalam hutan",
+   "hook": "Ayah sudah bilang jangan jauh dari pondok ladang. Tapi Rani melihat jejak kaki kecil seperti anak-anak, dan dari balik pakis ada yang memanggil namanya pelan.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261218-horor-3",
+   "plan": "horor",
+   "judul": "Hantu Pemburu: Jangan Keluar Saat Gonggongan Lewat di Langit",
+   "hantu": "Hantu Pemburu",
+   "daerah": "Melayu, Riau",
+   "larangan": "Kalau terdengar gonggongan anjing berburu dari langit malam, semua harus masuk rumah dan tidak boleh menyahut atau mengintip",
+   "hook": "Malam itu terdengar anjing menggonggong di atas pohon kelapa, padahal kampung tak punya anjing. Kakek langsung menarik Fikri masuk dan berbisik: jangan menjawab apa pun yang memanggil.",
+   "durasi": "~40 detik"
+  },
   {
    "id": "20261217-horor-1",
    "plan": "horor",

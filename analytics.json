@@ -1,15 +1,24 @@
 {
- "updated": "2026-12-17 08:23",
+ "updated": "2026-12-18 08:06",
  "accounts": {
   "yt-horor": {
    "source": "YouTube API",
    "rows": [
     {
+     "title": "Sandekala: Jangan Main Petak Umpet Saat Magrib",
+     "date": "2026-12-17",
+     "id": "CU9Ol9TcLGM",
+     "shares": 0,
+     "views": 1337,
+     "likes": 14,
+     "comments": 1
+    },
+    {
      "title": "Nyi Roro Kidul: Jangan Pakai Baju Hijau ke Pantai Selatan",
      "date": "2026-12-16",
      "id": "I8nI_Z8Jjyw",
      "shares": 0,
-     "views": 1353,
+     "views": 1399,
      "likes": 8,
      "comments": 0
     },
@@ -18,7 +27,7 @@
      "date": "2026-12-15",
      "id": "Db2kzcjzk3w",
      "shares": 0,
-     "views": 4498,
+     "views": 4532,
      "likes": 18,
      "comments": 1
     },
@@ -27,7 +36,7 @@
      "date": "2026-12-14",
      "id": "cztdZ_4PxxU",
      "shares": 0,
-     "views": 1309,
+     "views": 1314,
      "likes": 12,
      "comments": 0
     },
@@ -36,7 +45,7 @@
      "date": "2026-12-13",
      "id": "zMuTZpMz2zM",
      "shares": 0,
-     "views": 1401,
+     "views": 1404,
      "likes": 11,
      "comments": 0
     },
@@ -45,7 +54,7 @@
      "date": "2026-12-12",
      "id": "IJZv8jEzXqc",
      "shares": 0,
-     "views": 1488,
+     "views": 1491,
      "likes": 12,
      "comments": 0
     },
@@ -54,7 +63,7 @@
      "date": "2026-12-11",
      "id": "_32vH6YVBJ4",
      "shares": 0,
-     "views": 1670,
+     "views": 1672,
      "likes": 26,
      "comments": 2
     },
@@ -63,8 +72,8 @@
      "date": "2026-12-10",
      "id": "qPwZDfmeePw",
      "shares": 0,
-     "views": 3315,
-     "likes": 36,
+     "views": 3361,
+     "likes": 37,
      "comments": 0
     },
     {
@@ -72,7 +81,7 @@
      "date": "2026-12-09",
      "id": "58MGgl80HfQ",
      "shares": 0,
-     "views": 2317,
+     "views": 2319,
      "likes": 9,
      "comments": 0
     },
@@ -90,7 +99,7 @@
      "date": "2026-12-06",
      "id": "0SB8F555DZs",
      "shares": 0,
-     "views": 3606,
+     "views": 3612,
      "likes": 13,
      "comments": 6
     },
@@ -99,7 +108,7 @@
      "date": "2026-12-05",
      "id": "EOhml5nXvHk",
      "shares": 0,
-     "views": 1444,
+     "views": 1446,
      "likes": 7,
      "comments": 2
     },
@@ -108,7 +117,7 @@
      "date": "2026-12-04",
      "id": "YDjQb9snuD4",
      "shares": 0,
-     "views": 3025,
+     "views": 3026,
      "likes": 18,
      "comments": 0
     },
@@ -117,7 +126,7 @@
      "date": "2026-12-04",
      "id": "xPgwlmq2QXU",
      "shares": 0,
-     "views": 1962,
+     "views": 1963,
      "likes": 19,
      "comments": 0
     },
@@ -126,7 +135,7 @@
      "date": "2026-12-04",
      "id": "jm-QPJymvFI",
      "shares": 0,
-     "views": 1537,
+     "views": 1538,
      "likes": 16,
      "comments": 0
     },
