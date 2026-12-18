@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-18 08:07",
+ "updated": "2026-12-19 07:56",
  "ideas": [
+  {
+   "id": "20261219-horor-1",
+   "plan": "horor",
+   "judul": "Cindaku: Jangan Pulang Bareng Orang Tanpa Lekuk di Bibir",
+   "hantu": "Cindaku",
+   "daerah": "Kerinci, Jambi",
+   "larangan": "Jangan berjalan pulang lewat tepi rimba dengan orang asing yang tidak punya lekuk di bawah hidung",
+   "hook": "Orang itu ramah dan menawari Rafi jalan pintas pulang ke kampung. Baru di bawah cahaya obor Rafi melihat bibir atasnya rata, dan jejak di belakang mereka adalah jejak harimau.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261219-horor-2",
+   "plan": "horor",
+   "judul": "Wong Samar: Jangan Panggil Nama Adik di Tepi Hutan",
+   "hantu": "Wong Samar",
+   "daerah": "Bali",
+   "larangan": "Nama anggota keluarga tidak boleh diteriakkan di tepi hutan saat sandikala",
+   "hook": "Putu memanggil nama adiknya sekali di tepi hutan, dan ada dua suara yang menjawab. Adiknya sedang berdiri di sampingnya.",
+   "durasi": "~40 detik"
+  },
+  {
+   "id": "20261219-horor-3",
+   "plan": "horor",
+   "judul": "Si Manis Jembatan Ancol: Jangan Tawari Tumpangan Lewat Magrib",
+   "hantu": "Si Manis Jembatan Ancol",
+   "daerah": "Betawi, DKI Jakarta",
+   "larangan": "Jangan berhenti atau menawari tumpangan kepada perempuan yang berdiri sendirian di jembatan setelah magrib",
+   "hook": "Babeh berpesan jangan menoleh kalau lewat jembatan tua. Malam itu Mamat menawari seorang perempuan duduk di gerobaknya, dan gerobak itu tidak bertambah berat sama sekali.",
+   "durasi": "~40 detik"
+  },
   {
    "id": "20261218-horor-1",
    "plan": "horor",

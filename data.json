@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 08:06",
+ "updated": "2026-12-19 07:56",
  "stages": [
   "Ide",
   "Naskah",
@@ -30,6 +30,22 @@
    "kandidat": [
     "Jangan Pakai Baju Hijau ke Pantai Selatan",
     "Baju Hijau Itu Pulang Sendiri dari Pantai Selatan"
+   ],
+   "stage": "Voice",
+   "video": "",
+   "draft": "",
+   "thumb": "",
+   "posts": [],
+   "job": ""
+  },
+  {
+   "slug": "banaspati",
+   "judul": "Bola Api di Pohon Aren",
+   "jenis": "fiksi (cerita rakyat Banaspati, Jawa)",
+   "durasi": "35-40 detik (vertikal 9:16, YouTube Shorts), ±95 kata termasuk ajakan subscribe",
+   "kandidat": [
+    "Banaspati: Kalau Ada Bola Api di Pohon, Jangan Takut",
+    "Makin Kamu Takut, Makin Besar Bola Api Ini"
    ],
    "stage": "Voice",
    "video": "",
